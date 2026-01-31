@@ -23,6 +23,21 @@ const LostDocumentFinder = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState(null);
   const [currentView, setCurrentView] = useState('home'); // home, search, declare
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
+  const [declareModal, setDeclareModal] = useState({ isOpen: false, type: null });
+
+  // Check for first-time visitor
+  useEffect(() => {
+    const hasSeenDisclaimer = localStorage.getItem('docfinder_disclaimer_accepted');
+    if (!hasSeenDisclaimer) {
+      setShowDisclaimer(true);
+    }
+  }, []);
+
+  const handleDisclaimerAccept = () => {
+    localStorage.setItem('docfinder_disclaimer_accepted', 'true');
+    setShowDisclaimer(false);
+  };
 
   const handleLogin = (userData) => {
     setUser(userData);

@@ -69,6 +69,8 @@ const SearchSection = () => {
 
   const handleSearch = () => {
     setIsSearching(true);
+    console.log('Search triggered with:', { searchQuery, documentType, city });
+    
     // Simulate API call
     setTimeout(() => {
       // Show all results if no filters are applied, or filter based on criteria
@@ -76,8 +78,11 @@ const SearchSection = () => {
         const matchesName = !searchQuery || result.name.toLowerCase().includes(searchQuery.toLowerCase());
         const matchesType = !documentType || documentType === 'all' || result.documentType === documentType;
         const matchesCity = !city || city === 'all' || result.city === city;
+        console.log('Filtering result:', result.name, { matchesName, matchesType, matchesCity });
         return matchesName && matchesType && matchesCity;
       });
+      
+      console.log('Filtered results:', filteredResults);
       setResults(filteredResults);
       setIsSearching(false);
     }, 1000);

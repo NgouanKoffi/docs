@@ -121,43 +121,43 @@ const SearchSection = () => {
   };
 
   return (
-    <div className="min-h-screen bg-brand-white p-6">
+    <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
           <Search className="w-12 h-12 mx-auto mb-4 text-brand-primary" />
-          <h1 className="text-3xl font-body font-semibold text-brand-dark mb-2">
+          <h1 className="text-3xl font-body font-semibold text-gray-900 mb-2">
             Quick Search
           </h1>
-          <p className="text-brand-secondary font-body">
+          <p className="text-gray-600 font-body">
             Search through reported lost documents to help reunite them with their owners
           </p>
         </div>
 
         {/* Search Form */}
-        <Card className="p-6 mb-8 bg-brand-white/95 backdrop-blur-sm border border-brand-secondary/20 shadow-lg">
+        <Card className="p-6 mb-8 bg-white border border-gray-200 shadow-sm">
           <div className="grid md:grid-cols-4 gap-4 items-end">
             <div className="space-y-2">
-              <label className="text-sm font-body font-medium text-brand-dark">
+              <label className="text-sm font-body font-medium text-gray-900">
                 Search by name...
               </label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-brand-secondary" />
+                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <Input
                   placeholder="Enter name"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 border-brand-secondary/20 focus:border-brand-primary focus:ring-brand-primary/20 font-body"
+                  className="pl-10 border-gray-300 focus:border-brand-primary focus:ring-brand-primary/20 font-body"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-body font-medium text-brand-dark">
+              <label className="text-sm font-body font-medium text-gray-900">
                 Document Type
               </label>
               <Select value={documentType} onValueChange={setDocumentType}>
-                <SelectTrigger className="border-brand-secondary/20 focus:border-brand-primary focus:ring-brand-primary/20">
+                <SelectTrigger className="border-gray-300 focus:border-brand-primary focus:ring-brand-primary/20">
                   <SelectValue placeholder="Select type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -172,11 +172,11 @@ const SearchSection = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-body font-medium text-brand-dark">
+              <label className="text-sm font-body font-medium text-gray-900">
                 City / Area
               </label>
               <Select value={city} onValueChange={setCity}>
-                <SelectTrigger className="border-brand-secondary/20 focus:border-brand-primary focus:ring-brand-primary/20">
+                <SelectTrigger className="border-gray-300 focus:border-brand-primary focus:ring-brand-primary/20">
                   <SelectValue placeholder="Select city" />
                 </SelectTrigger>
                 <SelectContent>
@@ -193,11 +193,11 @@ const SearchSection = () => {
             <Button
               onClick={handleSearch}
               disabled={isSearching}
-              className="bg-brand-primary hover:bg-brand-primaryHover text-brand-dark font-body font-medium h-10"
+              className="bg-brand-primary hover:bg-brand-primaryHover text-white font-body font-medium h-10"
             >
               {isSearching ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-brand-dark border-t-transparent rounded-full animate-spin mr-2"></div>
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
                   Searching...
                 </>
               ) : (
@@ -213,18 +213,18 @@ const SearchSection = () => {
         {/* Results */}
         {results.length > 0 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-body font-semibold text-brand-dark">
+            <h2 className="text-xl font-body font-semibold text-gray-900">
               Search Results ({results.length})
             </h2>
             
             <div className="grid gap-4">
               {results.map((result) => (
-                <Card key={result.id} className="p-6 bg-brand-white/95 backdrop-blur-sm border border-brand-secondary/20 shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-[1.02]">
+                <Card key={result.id} className="p-6 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center space-x-3 mb-3">
                         <FileText className="w-5 h-5 text-brand-primary" />
-                        <h3 className="text-lg font-body font-semibold text-brand-dark">
+                        <h3 className="text-lg font-body font-semibold text-gray-900">
                           {result.name}
                         </h3>
                         <div className="flex space-x-2">
@@ -239,7 +239,7 @@ const SearchSection = () => {
                         </div>
                       </div>
                       
-                      <div className="grid md:grid-cols-3 gap-4 text-sm text-brand-secondary font-body">
+                      <div className="grid md:grid-cols-3 gap-4 text-sm text-gray-600 font-body mb-4">
                         <div className="flex items-center space-x-2">
                           <FileText className="w-4 h-4" />
                           <span>{result.documentType}</span>
@@ -254,18 +254,28 @@ const SearchSection = () => {
                         </div>
                       </div>
                       
-                      <p className="mt-3 text-brand-secondary font-body">
+                      <p className="text-gray-600 font-body mb-4">
                         {result.description}
                       </p>
                     </div>
                     
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-brand-dark font-body"
-                    >
-                      Contact
-                    </Button>
+                    <div className="flex flex-col space-y-2 ml-4">
+                      <Button
+                        onClick={() => openVerificationModal(result, 'claim')}
+                        className="bg-brand-primary hover:bg-brand-primaryHover text-white font-body text-sm px-4 py-2"
+                      >
+                        <Shield className="w-4 h-4 mr-2" />
+                        This is mine
+                      </Button>
+                      <Button
+                        variant="outline"
+                        onClick={() => openVerificationModal(result, 'found')}
+                        className="border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white font-body text-sm px-4 py-2"
+                      >
+                        <Eye className="w-4 h-4 mr-2" />
+                        I found this
+                      </Button>
+                    </div>
                   </div>
                 </Card>
               ))}
@@ -275,16 +285,24 @@ const SearchSection = () => {
 
         {results.length === 0 && !isSearching && (
           <div className="text-center py-12">
-            <Search className="w-16 h-16 mx-auto mb-4 text-brand-secondary/50" />
-            <h3 className="text-xl font-body font-semibold text-brand-dark mb-2">
+            <Search className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <h3 className="text-xl font-body font-semibold text-gray-900 mb-2">
               No results yet
             </h3>
-            <p className="text-brand-secondary font-body">
+            <p className="text-gray-600 font-body">
               Use the search form above to find lost documents
             </p>
           </div>
         )}
       </div>
+
+      <VerificationModal
+        isOpen={verificationModal.isOpen}
+        onClose={() => setVerificationModal({ isOpen: false, document: null, type: null })}
+        document={verificationModal.document}
+        verificationType={verificationModal.type}
+        onSuccess={handleVerificationSuccess}
+      />
     </div>
   );
 };

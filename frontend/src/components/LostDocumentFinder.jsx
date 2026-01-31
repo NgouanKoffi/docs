@@ -57,7 +57,7 @@ const LostDocumentFinder = () => {
         );
       default:
         return (
-          <div className="min-h-screen relative bg-brand-white overflow-hidden">
+          <div className="min-h-screen relative bg-gray-50 overflow-hidden">
             <InteractiveGridPattern
               className={cn(
                 "inset-x-0 inset-y-[-30%] h-[200%] skew-y-12",
@@ -66,38 +66,41 @@ const LostDocumentFinder = () => {
             <div 
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: 'radial-gradient(circle at center, transparent 0%, transparent 15%, rgba(255, 255, 255, 0.3) 30%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0.95) 70%)'
+                background: 'radial-gradient(circle at center, transparent 0%, transparent 15%, rgba(249, 250, 251, 0.3) 30%, rgba(249, 250, 251, 0.7) 50%, rgba(249, 250, 251, 0.95) 70%)'
               }}
             ></div>
-            <div className="relative z-10 min-h-screen flex items-center justify-center p-6">
-              <div className="w-full max-w-6xl mx-auto">
-                <div className="text-center mb-12">
-                  <FileText className="w-16 h-16 mx-auto mb-4 text-brand-primary" />
-                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-body font-semibold mb-2">
-                    <div className="text-brand-dark">Find Your Lost</div>
-                    <div className="mt-1">
-                      <Typewriter
-                        text={[
-                          "Documents",
-                          "ID Cards",
-                          "Passports",
-                          "Certificates",
-                          "Papers"
-                        ]}
-                        speed={70}
-                        className="text-brand-primary"
-                        waitTime={1500}
-                        deleteSpeed={40}
-                        cursorChar={"_"}
-                      />
-                    </div>
-                  </h1>
-                  <p className="text-base sm:text-lg text-brand-secondary font-body max-w-2xl mx-auto">
-                    Connect with others in Côte d'Ivoire to recover lost documents and help reunite found items with their owners
-                  </p>
+            <div className="relative z-10 min-h-screen flex flex-col">
+              <div className="flex-1 flex items-center justify-center p-6">
+                <div className="w-full max-w-6xl mx-auto">
+                  <div className="text-center mb-8">
+                    <FileText className="w-16 h-16 mx-auto mb-4 text-brand-primary" />
+                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-body font-semibold mb-2">
+                      <div className="text-gray-900">Find Your Lost</div>
+                      <div className="mt-1">
+                        <Typewriter
+                          text={[
+                            "Documents",
+                            "ID Cards",
+                            "Passports",
+                            "Certificates",
+                            "Papers"
+                          ]}
+                          speed={70}
+                          className="text-brand-primary"
+                          waitTime={1500}
+                          deleteSpeed={40}
+                          cursorChar={"_"}
+                        />
+                      </div>
+                    </h1>
+                    <p className="text-base sm:text-lg text-gray-600 font-body max-w-2xl mx-auto mb-8">
+                      Connect with others in Côte d'Ivoire to recover lost documents and help reunite found items with their owners
+                    </p>
+                  </div>
+                  
+                  <DocumentCarousel />
+                  <MainActions onActionSelect={setCurrentView} />
                 </div>
-                
-                <MainActions onActionSelect={setCurrentView} />
               </div>
             </div>
           </div>

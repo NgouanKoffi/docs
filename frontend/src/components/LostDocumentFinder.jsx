@@ -61,19 +61,33 @@ const LostDocumentFinder = () => {
         return <SearchSection />;
       case 'declare':
         return (
-          <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
-            <Card className="w-full max-w-2xl p-8 bg-white border border-gray-200 shadow-sm">
+          <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6 relative">
+            <BackgroundPattern />
+            <Card className="w-full max-w-2xl p-8 bg-white border border-gray-200 shadow-sm relative z-10">
               <div className="text-center">
                 <Plus className="w-16 h-16 mx-auto mb-4 text-brand-primary" />
                 <h2 className="text-2xl font-body font-semibold text-gray-900 mb-4">
-                  Declare a Lost Document
+                  Choose Declaration Type
                 </h2>
-                <p className="text-gray-600 font-body mb-6">
-                  Help others find their lost documents by reporting what you've found
+                <p className="text-gray-600 font-body mb-8">
+                  What would you like to report?
                 </p>
-                <Button className="bg-brand-primary hover:bg-brand-primaryHover text-white font-body font-medium">
-                  Start Declaration
-                </Button>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <Button 
+                    onClick={() => handleDeclareAction('lost')}
+                    className="bg-red-500 hover:bg-red-600 text-white font-body font-medium p-6 h-auto flex flex-col space-y-2"
+                  >
+                    <FileText className="w-8 h-8" />
+                    <span>I Lost a Document</span>
+                  </Button>
+                  <Button 
+                    onClick={() => handleDeclareAction('found')}
+                    className="bg-green-500 hover:bg-green-600 text-white font-body font-medium p-6 h-auto flex flex-col space-y-2"
+                  >
+                    <Search className="w-8 h-8" />
+                    <span>I Found a Document</span>
+                  </Button>
+                </div>
               </div>
             </Card>
           </div>

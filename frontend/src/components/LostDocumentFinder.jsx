@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
@@ -10,7 +10,11 @@ import MainActions from './MainActions';
 import SearchSection from './SearchSection';
 import Navigation from './Navigation';
 import DocumentCarousel from './DocumentCarousel';
+import StatsSection from './StatsSection';
 import Footer from './Footer';
+import DisclaimerModal from './DisclaimerModal';
+import DeclareModal from './DeclareModal';
+import BackgroundPattern from './BackgroundPattern';
 import { FileText, Search, Plus, User, Home } from 'lucide-react';
 import { cn } from '../lib/utils';
 

@@ -109,7 +109,7 @@ const LostDocumentFinder = () => {
   };
 
   return (
-    <div className="min-h-screen bg-brand-white">
+    <div className="min-h-screen bg-gray-50">
       <Navigation 
         isLoggedIn={isLoggedIn}
         user={user}
@@ -120,6 +120,8 @@ const LostDocumentFinder = () => {
       />
       
       {renderContent()}
+      
+      <Footer />
       
       <AuthModal
         isOpen={isAuthModalOpen}

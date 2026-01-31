@@ -4,7 +4,8 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Badge } from './ui/badge';
-import { Search, Filter, MapPin, FileText, Calendar, User } from 'lucide-react';
+import VerificationModal from './VerificationModal';
+import { Search, Filter, MapPin, FileText, Calendar, User, Shield, Eye } from 'lucide-react';
 
 const SearchSection = () => {
   const [searchQuery, setSearchQuery] = useState('');

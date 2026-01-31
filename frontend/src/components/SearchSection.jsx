@@ -73,8 +73,8 @@ const SearchSection = () => {
     setTimeout(() => {
       setResults(mockResults.filter(result => {
         const matchesName = !searchQuery || result.name.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesType = !documentType || result.documentType === documentType;
-        const matchesCity = !city || result.city === city;
+        const matchesType = !documentType || documentType === 'all' || result.documentType === documentType;
+        const matchesCity = !city || city === 'all' || result.city === city;
         return matchesName && matchesType && matchesCity;
       }));
       setIsSearching(false);

@@ -273,16 +273,15 @@ const DeclareModal = ({ isOpen, onClose, type }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-lg bg-white border border-gray-200 shadow-2xl">
-        <DialogHeader>
+      <DialogContent className="sm:max-w-lg max-h-[85vh] bg-white border border-gray-200 shadow-2xl overflow-hidden flex flex-col">
+        {/* Header - Fixed */}
+        <div className="flex-shrink-0 p-6 pb-4 border-b border-gray-200">
           <DialogTitle className="text-xl font-body font-semibold text-gray-900 text-center">
             {type === 'lost' ? 'Report Lost Document' : 'Report Found Document'}
           </DialogTitle>
-        </DialogHeader>
-
-        <div className="p-6">
+          
           {/* Progress Bar */}
-          <div className="mb-6">
+          <div className="mt-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-body font-medium text-gray-900">
                 Step {currentStep} of {totalSteps}
@@ -298,7 +297,10 @@ const DeclareModal = ({ isOpen, onClose, type }) => {
               ></div>
             </div>
           </div>
+        </div>
 
+        {/* Scrollable Content */}
+        <div className="flex-1 overflow-y-auto p-6 pt-4">
           {/* Step Header */}
           <div className="text-center mb-6">
             <h3 className="text-lg font-body font-semibold text-gray-900 mb-1">
@@ -313,8 +315,10 @@ const DeclareModal = ({ isOpen, onClose, type }) => {
           <div className="mb-6">
             {renderStep()}
           </div>
+        </div>
 
-          {/* Navigation */}
+        {/* Footer - Fixed */}
+        <div className="flex-shrink-0 p-6 pt-4 border-t border-gray-200 bg-gray-50">
           <div className="flex justify-between">
             <Button
               variant="outline"

@@ -22,15 +22,16 @@ module.exports = {
                         'tremor-label': ['0.75rem'],
                 },
                 colors: {
-                        // Custom brand colors
+                        // Custom brand colors - Côte d'Ivoire Orange Theme
                         brand: {
-                                primary: '#00ED64',
+                                primary: '#F77F00',
+                                primaryHover: '#E06F00',
                                 secondary: '#368870',
                                 dark: '#001E2B',
                                 white: '#FFFFFF',
                                 gradient: {
-                                        from: '#00A857',
-                                        to: '#00764D'
+                                        from: '#F77F00',
+                                        to: '#E06F00'
                                 }
                         },
                         // Updated system colors

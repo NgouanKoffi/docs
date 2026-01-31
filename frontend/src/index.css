@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'Funnel Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+        "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+        "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+        monospace;
+}
+
+
+
+@layer base {
+  :root {
+        /* Updated brand colors */
+        --background: 0 0 0; /* #000000 */
+        --foreground: 8 30 43; /* #001E2B */
+        --card: 255 255 255; /* #FFFFFF */
+        --card-foreground: 8 30 43; /* #001E2B */
+        --popover: 255 255 255; /* #FFFFFF */
+        --popover-foreground: 8 30 43; /* #001E2B */
+        --primary: 0 237 100; /* #00ED64 */
+        --primary-foreground: 8 30 43; /* #001E2B */
+        --secondary: 54 136 112; /* #368870 */
+        --secondary-foreground: 255 255 255; /* #FFFFFF */
+        --muted: 245 245 245;
+        --muted-foreground: 8 30 43;
+        --accent: 0 237 100; /* #00ED64 */
+        --accent-foreground: 8 30 43; /* #001E2B */
+        --destructive: 239 68 68;
+        --destructive-foreground: 255 255 255;
+        --border: 228 228 231;
+        --input: 228 228 231;
+        --ring: 0 237 100; /* #00ED64 */
+        --chart-1: 0 168 87; /* #00A857 */
+        --chart-2: 0 118 77; /* #00764D */
+        --chart-3: 54 136 112; /* #368870 */
+        --chart-4: 0 237 100; /* #00ED64 */
+        --chart-5: 8 30 43; /* #001E2B */
+        --radius: 0.75rem;
+    }
+  .dark {
+        /* Dark mode using brand dark color */
+        --background: 8 30 43; /* #001E2B */
+        --foreground: 255 255 255; /* #FFFFFF */
+        --card: 8 30 43; /* #001E2B */
+        --card-foreground: 255 255 255; /* #FFFFFF */
+        --popover: 8 30 43; /* #001E2B */
+        --popover-foreground: 255 255 255; /* #FFFFFF */
+        --primary: 0 237 100; /* #00ED64 */
+        --primary-foreground: 8 30 43; /* #001E2B */
+        --secondary: 54 136 112; /* #368870 */
+        --secondary-foreground: 255 255 255; /* #FFFFFF */
+        --muted: 28 48 63;
+        --muted-foreground: 200 200 200;
+        --accent: 0 237 100; /* #00ED64 */
+        --accent-foreground: 8 30 43; /* #001E2B */
+        --destructive: 239 68 68;
+        --destructive-foreground: 255 255 255;
+        --border: 54 136 112; /* #368870 */
+        --input: 54 136 112; /* #368870 */
+        --ring: 0 237 100; /* #00ED64 */
+        --chart-1: 0 168 87; /* #00A857 */
+        --chart-2: 0 118 77; /* #00764D */
+        --chart-3: 54 136 112; /* #368870 */
+        --chart-4: 0 237 100; /* #00ED64 */
+        --chart-5: 255 255 255; /* #FFFFFF */
+    }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+    }
+  body {
+    @apply bg-background text-foreground font-body;
+    }
+}
+
+/* Custom button styles */
+@layer components {
+  .btn-primary {
+    @apply bg-brand-primary text-brand-dark border border-brand-primary rounded-lg px-4 py-2 font-body font-medium transition-all duration-200 hover:rounded-full;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent text-brand-dark border border-transparent rounded-lg px-4 py-2 font-body font-medium transition-all duration-200 hover:bg-brand-primary hover:text-brand-dark;
+  }
+  
+  .btn-secondary-light {
+    @apply bg-transparent text-brand-white border border-transparent rounded-lg px-4 py-2 font-body font-medium transition-all duration-200 hover:bg-brand-primary hover:text-brand-dark;
+  }
+  
+  .brand-gradient {
+    @apply bg-gradient-to-r from-brand-gradient-from to-brand-gradient-to;
+  }
+}
+
+/* Custom scrollbar styling */
+@layer utilities {
+  .scrollbar-dark::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .scrollbar-dark::-webkit-scrollbar-track {
+    background: #061621;
+  }
+  
+  .scrollbar-dark::-webkit-scrollbar-thumb {
+    background: #061621;
+    border-radius: 4px;
+  }
+  
+  .scrollbar-dark::-webkit-scrollbar-thumb:hover {
+    background: #0a1f2b;
+  }
+  
+  /* Custom scrollbars - Global theme update to grey */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #94A3B8;
+    border-radius: 6px;
+    border: 2px solid #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #64748B;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: #f1f1f1;
+  }
+
+  /* Gemini Chat specific scrollbars - grey theme */
+  .gemini-chat-scroll-area {
+    scrollbar-width: thin;
+    scrollbar-color: #94A3B8 #f1f1f1;
+  }
+
+  .gemini-chat-scroll-area::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  .gemini-chat-scroll-area::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 6px;
+  }
+
+  .gemini-chat-scroll-area::-webkit-scrollbar-thumb {
+    background: #94A3B8;
+    border-radius: 6px;
+    border: 2px solid #f1f1f1;
+  }
+
+  .gemini-chat-scroll-area::-webkit-scrollbar-thumb:hover {
+    background: #64748B;
+  }
+
+  /* Results table scrollbar styles - grey theme */
+  .results-scroll-container {
+    scrollbar-width: thin;
+    scrollbar-color: #94A3B8 transparent;
+    overflow: auto !important;
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+  }
+
+  .results-scroll-container::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    display: block !important;
+  }
+
+  .results-scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 5px;
+  }
+
+  .results-scroll-container::-webkit-scrollbar-thumb {
+    background: #94A3B8;
+    border-radius: 5px;
+    border: 1px solid transparent;
+  }
+
+  .results-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: #64748B;
+  }
+
+  .results-scroll-container::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Ensure scrollbars are always visible */
+  .results-scroll-container::-webkit-scrollbar-track:horizontal {
+    background: transparent;
+  }
+
+  .results-scroll-container::-webkit-scrollbar-track:vertical {
+    background: transparent;
+  }
+
+  /* Custom pulsate animation for dot */
+  @keyframes pulsate {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.10);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Pulse animation using box-shadow for PulsatingButton */
+  @keyframes pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(0, 237, 100, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(0, 237, 100, 0.1);
+    }
+  }
+
+  .animate-custom-pulse {
+    animation: pulse var(--duration) ease-out infinite;
+  }
+}

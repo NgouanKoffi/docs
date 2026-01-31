@@ -5,7 +5,7 @@ import json
 import uuid
 
 # Backend URL from frontend/.env
-BACKEND_URL = "https://mongo-query.preview.emergentagent.com"
+BACKEND_URL = "https://ai-query-assist.preview.emergentagent.com"
 API_BASE_URL = f"{BACKEND_URL}/api"
 
 class GeminiIntegrationTests(unittest.TestCase):

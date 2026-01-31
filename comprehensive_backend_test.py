@@ -10,7 +10,7 @@ import re
 from datetime import datetime
 
 # Backend URL from frontend/.env
-BACKEND_URL = "https://mongo-query.preview.emergentagent.com"
+BACKEND_URL = "https://ai-query-assist.preview.emergentagent.com"
 API_BASE_URL = f"{BACKEND_URL}/api"
 
 def test_mongodb_connection():

@@ -6,7 +6,7 @@ import requests
 import json
 
 # Backend URL
-BACKEND_URL = "https://mongo-query.preview.emergentagent.com"
+BACKEND_URL = "https://ai-query-assist.preview.emergentagent.com"
 API_BASE_URL = f"{BACKEND_URL}/api"
 
 def setup_test_data():

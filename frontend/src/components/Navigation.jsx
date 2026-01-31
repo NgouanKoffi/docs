@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from './ui/dropdown-menu';
-import { FileText, Home, Search, Plus, User, LogOut, Settings } from 'lucide-react';
+import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { FileText, Home, Search, Plus, User, LogOut, Settings, Menu, X } from 'lucide-react';
 
 const Navigation = ({ isLoggedIn, user, currentView, onViewChange, onLoginClick, onLogout }) => {
   const navItems = [

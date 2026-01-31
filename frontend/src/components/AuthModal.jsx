@@ -102,42 +102,42 @@ const AuthModal = ({ isOpen, onClose, onLogin }) => {
           <TabsContent value="login" className="space-y-4 mt-6">
             <form onSubmit={handleLogin} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-brand-dark font-body font-medium">
+                <Label htmlFor="email" className="text-gray-900 font-body font-medium">
                   Email or ID
                 </Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-brand-secondary" />
+                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <Input
                     id="email"
                     type="email"
                     placeholder="Enter your email"
                     value={loginData.email}
                     onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
-                    className="pl-10 border-brand-secondary/20 focus:border-brand-primary focus:ring-brand-primary/20 font-body"
+                    className="pl-10 border-gray-300 focus:border-brand-primary focus:ring-brand-primary/20 font-body"
                     required
                   />
                 </div>
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-brand-dark font-body font-medium">
+                <Label htmlFor="password" className="text-gray-900 font-body font-medium">
                   Password
                 </Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-brand-secondary" />
+                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
                     placeholder="Enter your password"
                     value={loginData.password}
                     onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
-                    className="pl-10 pr-10 border-brand-secondary/20 focus:border-brand-primary focus:ring-brand-primary/20 font-body"
+                    className="pl-10 pr-10 border-gray-300 focus:border-brand-primary focus:ring-brand-primary/20 font-body"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-brand-secondary hover:text-brand-primary transition-colors"
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-brand-primary transition-colors"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -147,7 +147,7 @@ const AuthModal = ({ isOpen, onClose, onLogin }) => {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-brand-primary hover:bg-brand-primaryHover text-brand-dark font-body font-medium py-2.5 rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-brand-primary/20"
+                className="w-full bg-brand-primary hover:bg-brand-primaryHover text-white font-body font-medium py-2.5 rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-brand-primary/20"
               >
                 {isLoading ? 'Signing in...' : 'Login'}
               </Button>

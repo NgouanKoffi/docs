@@ -13,11 +13,11 @@ const SearchSection = () => {
   const [city, setCity] = useState('');
   const [results, setResults] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
-  const [verificationModal, setVerificationModal] = useState({
-    isOpen: false,
-    document: null,
-    type: null
-  });
+  // Initialize with some results to show the new buttons
+  useEffect(() => {
+    // Show mock results by default for demonstration
+    setResults(mockResults);
+  }, []);
 
   // Mock data for demonstration
   const mockResults = [

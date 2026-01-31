@@ -76,9 +76,9 @@ const AuthModal = ({ isOpen, onClose, onLogin }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md bg-brand-white border border-brand-secondary/20 shadow-2xl">
+      <DialogContent className="sm:max-w-md bg-white border border-gray-200 shadow-2xl">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-body font-semibold text-brand-dark text-center">
+          <DialogTitle className="text-2xl font-body font-semibold text-gray-900 text-center">
             Welcome Back
           </DialogTitle>
         </DialogHeader>

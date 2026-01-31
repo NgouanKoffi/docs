@@ -27,10 +27,10 @@ const DisclaimerModal = ({ isOpen, onAccept }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={() => {}}>
-      <DialogContent className="sm:max-w-2xl bg-white border border-gray-200 shadow-2xl" hideCloseButton>
-        <div className="p-6">
-          {/* Header */}
-          <div className="text-center mb-8">
+      <DialogContent className="sm:max-w-2xl max-h-[85vh] bg-white border border-gray-200 shadow-2xl overflow-hidden flex flex-col" hideCloseButton>
+        {/* Header - Fixed */}
+        <div className="flex-shrink-0 p-6 pb-4 border-b border-gray-200">
+          <div className="text-center">
             <div className="w-16 h-16 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-4">
               <Shield className="w-8 h-8 text-white" />
             </div>
@@ -41,17 +41,20 @@ const DisclaimerModal = ({ isOpen, onAccept }) => {
               Please read these important safety guidelines before using our platform
             </p>
           </div>
+        </div>
 
+        {/* Scrollable Content */}
+        <div className="flex-1 overflow-y-auto p-6 pt-4">
           {/* Disclaimer Points */}
-          <div className="space-y-6 mb-8">
+          <div className="space-y-4 mb-6">
             {disclaimerPoints.map((point, index) => {
               const Icon = point.icon;
               return (
-                <div key={index} className="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
-                  <div className={`w-10 h-10 rounded-full bg-white border-2 flex items-center justify-center flex-shrink-0 ${point.color.replace('text-', 'border-')}`}>
-                    <Icon className={`w-5 h-5 ${point.color}`} />
+                <div key={index} className="flex items-start space-x-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className={`w-8 h-8 rounded-full bg-white border-2 flex items-center justify-center flex-shrink-0 ${point.color.replace('text-', 'border-')}`}>
+                    <Icon className={`w-4 h-4 ${point.color}`} />
                   </div>
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <h3 className="font-body font-semibold text-gray-900 mb-2">
                       {point.title}
                     </h3>
@@ -68,7 +71,7 @@ const DisclaimerModal = ({ isOpen, onAccept }) => {
           <div className="bg-brand-primary/5 border border-brand-primary/20 rounded-lg p-4 mb-6">
             <div className="flex items-start space-x-3">
               <CheckCircle className="w-5 h-5 text-brand-primary mt-0.5 flex-shrink-0" />
-              <div>
+              <div className="min-w-0">
                 <h4 className="font-body font-semibold text-gray-900 mb-1">
                   Your Safety Matters
                 </h4>
@@ -78,8 +81,10 @@ const DisclaimerModal = ({ isOpen, onAccept }) => {
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Accept Button */}
+        {/* Footer - Fixed */}
+        <div className="flex-shrink-0 p-6 pt-4 border-t border-gray-200 bg-gray-50">
           <div className="text-center">
             <Button
               onClick={onAccept}

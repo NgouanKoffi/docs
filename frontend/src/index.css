@@ -29,13 +29,13 @@ code {
         --card-foreground: 8 30 43; /* #001E2B */
         --popover: 255 255 255; /* #FFFFFF */
         --popover-foreground: 8 30 43; /* #001E2B */
-        --primary: 0 237 100; /* #00ED64 */
+        --primary: 247 127 0; /* #F77F00 */
         --primary-foreground: 8 30 43; /* #001E2B */
         --secondary: 54 136 112; /* #368870 */
         --secondary-foreground: 255 255 255; /* #FFFFFF */
         --muted: 245 245 245;
         --muted-foreground: 8 30 43;
-        --accent: 0 237 100; /* #00ED64 */
+        --accent: 247 127 0; /* #F77F00 */
         --accent-foreground: 8 30 43; /* #001E2B */
         --destructive: 239 68 68;
         --destructive-foreground: 255 255 255;

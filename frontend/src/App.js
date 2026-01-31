@@ -1,7 +1,7 @@
 import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import MongoDBExplorer from "./components/MongoDBExplorer";
+import LostDocumentFinder from "./components/LostDocumentFinder";
 import { Toaster } from "./components/ui/toaster";
 
 function App() {
@@ -9,7 +9,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<MongoDBExplorer />} />
+          <Route path="/" element={<LostDocumentFinder />} />
         </Routes>
       </BrowserRouter>
       <Toaster />

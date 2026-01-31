@@ -225,65 +225,66 @@ const SearchSection = () => {
               Search Results ({results.length})
             </h2>
             
-            <div className="space-y-4">
+            {/* Responsive Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {results.map((result) => (
-                <Card key={result.id} className="p-6 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center space-x-3 mb-3">
-                        <FileText className="w-5 h-5 text-brand-primary" />
-                        <h3 className="text-lg font-body font-semibold text-gray-900">
-                          {result.name}
-                        </h3>
-                        <div className="flex space-x-2">
-                          {result.tags.map((tag) => (
-                            <Badge
-                              key={tag}
-                              className={`text-xs font-body ${getTagColor(tag)}`}
-                            >
-                              {tag}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                      
-                      <div className="grid md:grid-cols-3 gap-4 text-sm text-gray-600 font-body mb-4">
-                        <div className="flex items-center space-x-2">
-                          <FileText className="w-4 h-4" />
-                          <span>{result.documentType}</span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <MapPin className="w-4 h-4" />
-                          <span>{result.city}</span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Calendar className="w-4 h-4" />
-                          <span>{result.date}</span>
-                        </div>
-                      </div>
-                      
-                      <p className="text-gray-600 font-body mb-4">
-                        {result.description}
-                      </p>
+                <Card key={result.id} className="p-4 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col h-full">
+                  <div className="flex-1">
+                    <div className="flex items-center space-x-2 mb-3">
+                      <FileText className="w-4 h-4 text-brand-primary flex-shrink-0" />
+                      <h3 className="text-base font-body font-semibold text-gray-900 truncate">
+                        {result.name}
+                      </h3>
                     </div>
                     
-                    <div className="flex flex-col space-y-2 ml-4">
-                      <Button
-                        onClick={() => openVerificationModal(result, 'claim')}
-                        className="bg-brand-primary hover:bg-brand-primaryHover text-white font-body text-sm px-4 py-2"
-                      >
-                        <Shield className="w-4 h-4 mr-2" />
-                        This is mine
-                      </Button>
-                      <Button
-                        variant="outline"
-                        onClick={() => openVerificationModal(result, 'found')}
-                        className="border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white font-body text-sm px-4 py-2"
-                      >
-                        <Eye className="w-4 h-4 mr-2" />
-                        I found this
-                      </Button>
+                    <div className="flex flex-wrap gap-1 mb-3">
+                      {result.tags.map((tag) => (
+                        <Badge
+                          key={tag}
+                          className={`text-xs font-body ${getTagColor(tag)}`}
+                        >
+                          {tag}
+                        </Badge>
+                      ))}
                     </div>
+                    
+                    <div className="space-y-2 text-sm text-gray-600 font-body mb-3">
+                      <div className="flex items-center space-x-2">
+                        <FileText className="w-3 h-3 flex-shrink-0" />
+                        <span className="truncate">{result.documentType}</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <MapPin className="w-3 h-3 flex-shrink-0" />
+                        <span className="truncate">{result.city}</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Calendar className="w-3 h-3 flex-shrink-0" />
+                        <span>{result.date}</span>
+                      </div>
+                    </div>
+                    
+                    <p className="text-sm text-gray-600 font-body mb-4 line-clamp-2">
+                      {result.description}
+                    </p>
+                  </div>
+                  
+                  {/* Buttons - Always at bottom, responsive layout */}
+                  <div className="flex flex-col sm:flex-row gap-2 mt-auto">
+                    <Button
+                      onClick={() => openVerificationModal(result, 'claim')}
+                      className="flex-1 bg-brand-primary hover:bg-brand-primaryHover text-white font-body text-sm py-2 px-3"
+                    >
+                      <Shield className="w-3 h-3 mr-2" />
+                      This is mine
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => openVerificationModal(result, 'found')}
+                      className="flex-1 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white font-body text-sm py-2 px-3"
+                    >
+                      <Eye className="w-3 h-3 mr-2" />
+                      I found this
+                    </Button>
                   </div>
                 </Card>
               ))}

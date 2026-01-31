@@ -95,6 +95,7 @@ const LostDocumentFinder = () => {
       default:
         return (
           <div className="min-h-screen relative bg-gray-50 overflow-hidden">
+            <BackgroundPattern />
             <InteractiveGridPattern
               className={cn(
                 "inset-x-0 inset-y-[-30%] h-[200%] skew-y-12",
@@ -109,7 +110,7 @@ const LostDocumentFinder = () => {
             <div className="relative z-10 min-h-screen flex flex-col">
               <div className="flex-1 flex items-center justify-center p-6">
                 <div className="w-full max-w-6xl mx-auto">
-                  <div className="text-center mb-8">
+                  <div className="text-center mb-6">
                     <FileText className="w-16 h-16 mx-auto mb-4 text-brand-primary" />
                     <h1 className="text-4xl sm:text-5xl lg:text-6xl font-body font-semibold mb-2">
                       <div className="text-gray-900">Find Your Lost</div>
@@ -130,11 +131,12 @@ const LostDocumentFinder = () => {
                         />
                       </div>
                     </h1>
-                    <p className="text-base sm:text-lg text-gray-600 font-body max-w-2xl mx-auto mb-8">
+                    <p className="text-base sm:text-lg text-gray-600 font-body max-w-2xl mx-auto mb-6">
                       Connect with others in Côte d'Ivoire to recover lost documents and help reunite found items with their owners
                     </p>
                   </div>
                   
+                  <StatsSection />
                   <DocumentCarousel />
                   <MainActions onActionSelect={setCurrentView} />
                 </div>

@@ -167,6 +167,17 @@ const LostDocumentFinder = () => {
         onClose={() => setIsAuthModalOpen(false)}
         onLogin={handleLogin}
       />
+
+      <DisclaimerModal
+        isOpen={showDisclaimer}
+        onAccept={handleDisclaimerAccept}
+      />
+
+      <DeclareModal
+        isOpen={declareModal.isOpen}
+        onClose={() => setDeclareModal({ isOpen: false, type: null })}
+        type={declareModal.type}
+      />
     </div>
   );
 };

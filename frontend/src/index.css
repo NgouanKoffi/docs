@@ -57,13 +57,13 @@ code {
         --card-foreground: 255 255 255; /* #FFFFFF */
         --popover: 8 30 43; /* #001E2B */
         --popover-foreground: 255 255 255; /* #FFFFFF */
-        --primary: 0 237 100; /* #00ED64 */
+        --primary: 247 127 0; /* #F77F00 */
         --primary-foreground: 8 30 43; /* #001E2B */
         --secondary: 54 136 112; /* #368870 */
         --secondary-foreground: 255 255 255; /* #FFFFFF */
         --muted: 28 48 63;
         --muted-foreground: 200 200 200;
-        --accent: 0 237 100; /* #00ED64 */
+        --accent: 247 127 0; /* #F77F00 */
         --accent-foreground: 8 30 43; /* #001E2B */
         --destructive: 239 68 68;
         --destructive-foreground: 255 255 255;

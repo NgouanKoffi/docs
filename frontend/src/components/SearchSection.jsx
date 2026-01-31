@@ -5,6 +5,7 @@ import { Input } from './ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Badge } from './ui/badge';
 import VerificationModal from './VerificationModal';
+import BackgroundPattern from './BackgroundPattern';
 import { Search, Filter, MapPin, FileText, Calendar, User, Shield, Eye } from 'lucide-react';
 
 const SearchSection = () => {

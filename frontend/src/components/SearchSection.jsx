@@ -106,6 +106,20 @@ const SearchSection = () => {
     }
   };
 
+  const handleVerificationSuccess = (verificationData) => {
+    // In a real app, this would update the backend
+    console.log('Verification successful:', verificationData);
+    setVerificationModal({ isOpen: false, document: null, type: null });
+  };
+
+  const openVerificationModal = (document, type) => {
+    setVerificationModal({
+      isOpen: true,
+      document,
+      type
+    });
+  };
+
   return (
     <div className="min-h-screen bg-brand-white p-6">
       <div className="max-w-6xl mx-auto">

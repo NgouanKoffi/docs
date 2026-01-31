@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Build a full stack MongoDB Explorer app with database connection, collection listing, query execution, and Gemini integration for query assistance. Multi-user security with session-based isolation, no credential storage."
+user_problem_statement: "Test the Lost Document Finder application for Côte d'Ivoire - a complete transformation from MongoDB Explorer to a lost document finder app with premium dark SaaS design, orange theme (#F77F00), typewriter animations, authentication modal, search functionality, and responsive design."
 
 backend:
   - task: "MongoDB Connection Management"

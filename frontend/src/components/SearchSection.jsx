@@ -71,12 +71,14 @@ const SearchSection = () => {
     setIsSearching(true);
     // Simulate API call
     setTimeout(() => {
-      setResults(mockResults.filter(result => {
+      // Show all results if no filters are applied, or filter based on criteria
+      const filteredResults = mockResults.filter(result => {
         const matchesName = !searchQuery || result.name.toLowerCase().includes(searchQuery.toLowerCase());
         const matchesType = !documentType || documentType === 'all' || result.documentType === documentType;
         const matchesCity = !city || city === 'all' || result.city === city;
         return matchesName && matchesType && matchesCity;
-      }));
+      });
+      setResults(filteredResults);
       setIsSearching(false);
     }, 1000);
   };

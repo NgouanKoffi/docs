@@ -9,6 +9,8 @@ import AuthModal from './AuthModal';
 import MainActions from './MainActions';
 import SearchSection from './SearchSection';
 import Navigation from './Navigation';
+import DocumentCarousel from './DocumentCarousel';
+import Footer from './Footer';
 import { FileText, Search, Plus, User, Home } from 'lucide-react';
 import { cn } from '../lib/utils';
 

@@ -108,7 +108,7 @@ const DocumentCarousel = () => {
       </div>
 
       <div 
-        className="relative overflow-hidden rounded-lg"
+        className="relative overflow-hidden rounded-lg group"
         onMouseEnter={() => setIsAutoPlaying(false)}
         onMouseLeave={() => setIsAutoPlaying(true)}
       >

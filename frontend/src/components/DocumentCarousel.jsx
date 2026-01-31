@@ -97,18 +97,18 @@ const DocumentCarousel = () => {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto mb-12">
-      <div className="text-center mb-6">
-        <h2 className="text-xl font-body font-semibold text-gray-900 mb-2">
+    <div className="w-full max-w-3xl mx-auto mb-8">
+      <div className="text-center mb-4">
+        <h2 className="text-lg font-body font-semibold text-gray-900 mb-1">
           Recent Activity
         </h2>
-        <p className="text-gray-600 font-body text-sm">
+        <p className="text-sm text-gray-600 font-body">
           Latest lost and found documents in your area
         </p>
       </div>
 
       <div 
-        className="relative overflow-hidden rounded-xl"
+        className="relative overflow-hidden rounded-lg"
         onMouseEnter={() => setIsAutoPlaying(false)}
         onMouseLeave={() => setIsAutoPlaying(true)}
       >
@@ -117,27 +117,27 @@ const DocumentCarousel = () => {
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
         >
           {recentDocuments.map((doc, index) => (
-            <div key={doc.id} className="w-full flex-shrink-0 px-2">
-              <Card className="p-4 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200">
-                <div className="flex items-start justify-between">
+            <div key={doc.id} className="w-full flex-shrink-0 px-1">
+              <Card className="p-3 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200">
+                <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-2">
-                      <Badge className={`text-xs font-body ${getTypeColor(doc.type)}`}>
+                      <Badge className={`text-xs font-body px-2 py-0.5 ${getTypeColor(doc.type)}`}>
                         {doc.type === 'lost' ? 'Lost' : 'Found'}
                       </Badge>
-                      <Badge className={`text-xs font-body ${getStatusColor(doc.status)}`}>
+                      <Badge className={`text-xs font-body px-2 py-0.5 ${getStatusColor(doc.status)}`}>
                         {doc.status}
                       </Badge>
                     </div>
                     
-                    <div className="flex items-center space-x-2 mb-2">
-                      <FileText className="w-4 h-4 text-brand-primary" />
-                      <h3 className="font-body font-medium text-gray-900">
+                    <div className="flex items-center space-x-2 mb-1">
+                      <FileText className="w-3 h-3 text-brand-primary" />
+                      <h3 className="font-body font-medium text-gray-900 text-sm">
                         {doc.name}
                       </h3>
                     </div>
                     
-                    <div className="grid grid-cols-2 gap-2 text-xs text-gray-600 font-body">
+                    <div className="flex items-center space-x-4 text-xs text-gray-600 font-body">
                       <div className="flex items-center space-x-1">
                         <FileText className="w-3 h-3" />
                         <span>{doc.documentType}</span>
@@ -146,7 +146,7 @@ const DocumentCarousel = () => {
                         <MapPin className="w-3 h-3" />
                         <span>{doc.city}</span>
                       </div>
-                      <div className="flex items-center space-x-1 col-span-2">
+                      <div className="flex items-center space-x-1">
                         <Clock className="w-3 h-3" />
                         <span>{doc.date}</span>
                       </div>
@@ -158,28 +158,28 @@ const DocumentCarousel = () => {
           ))}
         </div>
 
-        {/* Navigation Buttons */}
+        {/* Subtle Arrow Controls */}
         <button
           onClick={prevSlide}
-          className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white border border-gray-200 rounded-full p-2 shadow-sm transition-all duration-200 hover:shadow-md"
+          className="absolute left-1 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white border border-gray-200 rounded-full p-1.5 shadow-sm transition-all duration-200 hover:shadow-md opacity-0 group-hover:opacity-100"
         >
-          <ChevronLeft className="w-4 h-4 text-gray-600" />
+          <ChevronLeft className="w-3 h-3 text-gray-600" />
         </button>
         
         <button
           onClick={nextSlide}
-          className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white border border-gray-200 rounded-full p-2 shadow-sm transition-all duration-200 hover:shadow-md"
+          className="absolute right-1 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white border border-gray-200 rounded-full p-1.5 shadow-sm transition-all duration-200 hover:shadow-md opacity-0 group-hover:opacity-100"
         >
-          <ChevronRight className="w-4 h-4 text-gray-600" />
+          <ChevronRight className="w-3 h-3 text-gray-600" />
         </button>
 
-        {/* Dots Indicator */}
-        <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex space-x-2">
+        {/* Minimal Dots Indicator */}
+        <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1">
           {recentDocuments.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentSlide(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-200 ${
+              className={`w-1.5 h-1.5 rounded-full transition-all duration-200 ${
                 index === currentSlide 
                   ? 'bg-brand-primary' 
                   : 'bg-gray-300 hover:bg-gray-400'

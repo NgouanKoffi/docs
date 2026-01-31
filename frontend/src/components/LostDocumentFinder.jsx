@@ -51,6 +51,10 @@ const LostDocumentFinder = () => {
     setCurrentView('home');
   };
 
+  const handleDeclareAction = (type) => {
+    setDeclareModal({ isOpen: true, type });
+  };
+
   const renderContent = () => {
     switch (currentView) {
       case 'search':

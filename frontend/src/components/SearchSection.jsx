@@ -137,7 +137,7 @@ const SearchSection = () => {
                   <SelectValue placeholder="Select type" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Types</SelectItem>
+                  <SelectItem value="all">All Types</SelectItem>
                   {documentTypes.map((type) => (
                     <SelectItem key={type} value={type}>
                       {type}

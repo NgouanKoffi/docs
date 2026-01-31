@@ -167,25 +167,25 @@ const AuthModal = ({ isOpen, onClose, onLogin }) => {
             <form onSubmit={handleSignup} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="firstName" className="text-brand-dark font-body font-medium">
+                  <Label htmlFor="firstName" className="text-gray-900 font-body font-medium">
                     First Name
                   </Label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-brand-secondary" />
+                    <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                     <Input
                       id="firstName"
                       type="text"
                       placeholder="First name"
                       value={signupData.firstName}
                       onChange={(e) => setSignupData({ ...signupData, firstName: e.target.value })}
-                      className="pl-10 border-brand-secondary/20 focus:border-brand-primary focus:ring-brand-primary/20 font-body"
+                      className="pl-10 border-gray-300 focus:border-brand-primary focus:ring-brand-primary/20 font-body"
                       required
                     />
                   </div>
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="lastName" className="text-brand-dark font-body font-medium">
+                  <Label htmlFor="lastName" className="text-gray-900 font-body font-medium">
                     Last Name
                   </Label>
                   <Input
@@ -194,7 +194,7 @@ const AuthModal = ({ isOpen, onClose, onLogin }) => {
                     placeholder="Last name"
                     value={signupData.lastName}
                     onChange={(e) => setSignupData({ ...signupData, lastName: e.target.value })}
-                    className="border-brand-secondary/20 focus:border-brand-primary focus:ring-brand-primary/20 font-body"
+                    className="border-gray-300 focus:border-brand-primary focus:ring-brand-primary/20 font-body"
                     required
                   />
                 </div>

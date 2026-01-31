@@ -127,8 +127,9 @@ const SearchSection = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-gray-50 p-6 relative">
+      <BackgroundPattern />
+      <div className="max-w-5xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
           <Search className="w-12 h-12 mx-auto mb-4 text-brand-primary" />
@@ -218,12 +219,12 @@ const SearchSection = () => {
 
         {/* Results */}
         {results.length > 0 && (
-          <div className="space-y-4">
+          <div className="space-y-6">
             <h2 className="text-xl font-body font-semibold text-gray-900">
               Search Results ({results.length})
             </h2>
             
-            <div className="grid gap-4">
+            <div className="space-y-4">
               {results.map((result) => (
                 <Card key={result.id} className="p-6 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200">
                   <div className="flex items-start justify-between">
